@@ -5,5 +5,6 @@ export default defineConfig({
   plugins: [WxtVitest()],
   test: {
     globals: true,
+    exclude: ['e2e/**', '**/node_modules/**'],
   },
 })

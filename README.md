@@ -22,6 +22,7 @@ Based on the stack used in [gcal-auto-fill](https://github.com/harunonsystem/gca
 2. Clone your new repo, then:
 
 ```bash
+mise install   # Node + pnpm pinned in mise.toml (or install them manually)
 pnpm install
 pnpm run dev          # Chrome dev mode
 pnpm run dev:firefox  # Firefox dev mode
@@ -29,8 +30,17 @@ pnpm run dev:firefox  # Firefox dev mode
 
 ### Rename Checklist
 
-- [ ] `package.json` — `name`, `description`
-- [ ] `wxt.config.ts` — `manifest.name`, permissions, host_permissions, and a unique Firefox `browser_specific_settings.gecko.id`
+Mechanical replacements are scripted:
+
+```bash
+node scripts/rename-template.mjs <package-name> [gecko-domain]
+# e.g. node scripts/rename-template.mjs my-extension example.com
+```
+
+This rewrites `package.json` `name`, `wxt.config.ts` `manifest.name` and the Firefox `browser_specific_settings.gecko.id` (`<package-name>@<gecko-domain>`, default domain `example.com`), and the README title. Then finish the rest:
+
+- [ ] `package.json` — `description`
+- [ ] `wxt.config.ts` — permissions, host_permissions
 - [ ] Review `data_collection_permissions` if you add data collection or transmission. The sample declares `none`; see [Firefox data consent](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/).
 - [ ] `src/entrypoints/content/index.ts` — `matches` pattern
 - [ ] `public/icon/*.png` — replace placeholder icons (16 / 32 / 48 / 96 / 128)
@@ -45,6 +55,7 @@ pnpm run build         # Production build
 pnpm run check         # typecheck + lint + format:check + test + Chrome/Firefox builds
 pnpm run test          # Unit tests (run once)
 pnpm run test:watch    # Unit tests (watch)
+pnpm run test:e2e      # E2E test (Playwright; needs `pnpm run build` + `pnpm exec playwright install chromium` first)
 pnpm run lint:fix      # Auto-fix lint issues
 pnpm run format        # Format code
 pnpm run zip           # Package for Chrome Web Store
