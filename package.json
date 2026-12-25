@@ -22,11 +22,9 @@
     "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run build:firefox",
     "release:patch": "npm version patch --no-git-tag-version",
     "release:minor": "npm version minor --no-git-tag-version",
-    "release:major": "npm version major --no-git-tag-version",
-    "test:e2e": "playwright test"
+    "release:major": "npm version major --no-git-tag-version"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.69.0",

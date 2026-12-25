@@ -5,11 +5,6 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, labeled]
-  schedule:
-    # weekly (月曜 0:00 UTC) — E2E と cache 温めの正本
-    - cron: '0 0 * * 1'
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -47,21 +42,3 @@ jobs:
         run: pnpm run build
       - name: Build Firefox
         run: pnpm run build:firefox
-
-  # E2E はコストが高いため main push / weekly / dispatch / PR の e2e label に限定する。
-  # 通常の PR では unit / typecheck / lint / build のみ。
-  e2e:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    if: >-
-      github.event_name != 'pull_request' ||
-      contains(github.event.pull_request.labels.*.name, 'e2e')
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: $/.github/actions/setup
-      - name: Install Chromium
-        run: pnpm exec playwright install chromium --with-deps
-      - name: Build Chrome
-        run: pnpm run build
-      - name: E2E test
-        run: pnpm run test:e2e

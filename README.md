@@ -55,7 +55,6 @@ pnpm run build         # Production build
 pnpm run check         # typecheck + lint + format:check + test + Chrome/Firefox builds
 pnpm run test          # Unit tests (run once)
 pnpm run test:watch    # Unit tests (watch)
-pnpm run test:e2e      # E2E test (Playwright; needs `pnpm run build` + `pnpm exec playwright install chromium` first)
 pnpm run lint:fix      # Auto-fix lint issues
 pnpm run format        # Format code
 pnpm run zip           # Package for Chrome Web Store
