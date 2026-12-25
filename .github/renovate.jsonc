@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>harunonsystem/.github:renovate-config.jsonc",
+    // pnpm リポなので週次 lockfile メンテナンス（自動マージ付き）をオプトイン
+    "local>harunonsystem/.github:renovate-npm-lockfile.jsonc"
+  ],
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "pinDigests": false
+    }
+  ]
+}

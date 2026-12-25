@@ -25,3 +25,5 @@ web-ext.config.ts
 *.sw?
 
 *.zip
+test-results/
+playwright-report/
