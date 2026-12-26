@@ -1,6 +1,6 @@
-# GitHub Actions の既存運用ルールを静的に強制する。
-# shellcheck / pyflakes は CI・ローカルで未導入のため環境差を避けて arbitre 側で無効化する。
-# 追加 policy を一括導入せず、従来の失敗条件を明示する。
+# Enforce the GitHub Actions policy used by this template.
+# shellcheck and pyflakes are disabled because they are not installed locally or in CI.
+# Keep the failure conditions explicit instead of enabling every additional policy.
 profile: correctness
 rules:
   shellcheck: off

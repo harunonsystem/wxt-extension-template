@@ -9,36 +9,26 @@ on:
 permissions:
   contents: read
 
-# 同じ ref の古い run を残さない
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  lint:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: $/.github/actions/setup
-      - name: Lint workflows (arbitre)
-        run: arbitre
-      - name: Lint (oxlint)
-        run: pnpm run lint
-      - name: Format check (oxfmt)
-        run: pnpm run format:check
-
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: $/.github/actions/setup
-      - name: Type check
-        run: pnpm run typecheck
-      - name: Test
-        run: pnpm run test
-      - name: Build Chrome
-        run: pnpm run build
-      - name: Build Firefox
-        run: pnpm run build:firefox
+      - name: Lint workflows
+        run: arbitre
+      - name: Verify actions lockfile
+        run: |
+          gh extension install github/gh-actions-lock --pin v0.5.1
+          gh actions-lock --verify --no-interactive
+      - name: Run quality gates
+        run: pnpm run check

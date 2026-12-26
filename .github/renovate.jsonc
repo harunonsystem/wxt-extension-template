@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>harunonsystem/.github:renovate-config.jsonc",
-    // pnpm リポなので週次 lockfile メンテナンス（自動マージ付き）をオプトイン
+    // Opt in to weekly lockfile maintenance because this repository uses pnpm
     "local>harunonsystem/.github:renovate-npm-lockfile.jsonc"
   ],
   "packageRules": [
