@@ -36,7 +36,7 @@ src/
 1. **Entrypoints stay thin**: Logic lives in `src/lib/`, entrypoints only wire things up.
 2. **Co-located tests**: Put `foo.test.ts` next to `foo.ts`. Add tests for any logic changes.
 3. **Imports**: Use `@/` alias for `src/`, `#imports` for WXT APIs.
-4. **Style**: single quotes, no semicolons (enforced by oxfmt). Run `pnpm run check` before committing.
+4. **Style**: single quotes and semicolons (enforced by oxfmt). Run `pnpm run check` before committing.
 
 ## Git Workflow
 

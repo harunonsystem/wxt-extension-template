@@ -1,4 +1,4 @@
-import { defineConfig } from 'wxt'
+import { defineConfig } from 'wxt';
 
 export default defineConfig({
   srcDir: 'src',
@@ -14,4 +14,4 @@ export default defineConfig({
     // permissions: ['storage'],
     // host_permissions: ['https://example.com/*'],
   },
-})
+});

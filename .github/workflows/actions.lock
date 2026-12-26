@@ -11,8 +11,6 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'jdx/mise-action@v5.7.0'
         - 'softprops/action-gh-release@v3.0.5'
-    '.github/workflows/verify-lockfile.yml':
-        - 'actions/checkout@v7.0.1'
 dependencies:
     'actions/cache@v6.1.0':
         ref: 'v6.1.0'

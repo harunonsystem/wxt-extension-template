@@ -4,14 +4,14 @@ description: Install tools from mise.toml and dependencies
 runs:
   using: composite
   steps:
-    # node / pnpm / arbitre の version は mise.toml だけで管理する
+    # node / pnpm / arbitre versions are pinned only in mise.toml
     - uses: jdx/mise-action@v5.7.0
       with:
         cache: true
     - id: pnpm-store
       run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
       shell: bash
-    # PR では cache を書かない。正本は main（push / schedule）が書く
+    # PRs restore the cache without writing it; main writes the canonical cache
     - uses: actions/cache/restore@v6.1.0
       id: pnpm-cache
       with:
